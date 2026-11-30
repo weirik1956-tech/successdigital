@@ -25,3 +25,10 @@ https://successdigitalstudio.netlify.app/01-link-preview-1200x630.png
 
 After deployment, open the preview image URL directly. Then share the homepage in a fresh
 WhatsApp chat. WhatsApp may cache old previews for a while.
+
+WHATSAPP LINK PREVIEW IMAGE
+- The social preview image is now 01-link-preview-1200x630.jpg.
+- It is 1200 x 630 pixels and compressed below 500 KB.
+- Upload this file and the updated index.html together to the GitHub repository root.
+- The Open Graph and Twitter image metadata now point to the .jpg file and image/jpeg.
+- After Netlify deploys, test: https://successdigitalstudio.netlify.app/01-link-preview-1200x630.jpg
