@@ -1,35 +1,27 @@
-SUCCESS DIGITAL STUDIO — ENHANCED WEBSITE PACKAGE
+SUCCESS DIGITAL STUDIO — UPDATED WEBSITE
 
-This version fixes the missing social-sharing metadata in the uploaded index.html.
-It adds:
-- Open Graph tags for WhatsApp, Facebook and LinkedIn.
-- X/Twitter large-image tags.
-- og:locale (en_NG), canonical URL and theme-color.
-- JSON-LD ProfessionalService structured data.
-- Apple touch icon, PNG favicon, SVG favicon and web app manifest.
-- Android 192px and 512px icons.
-- Sharp 1200x630 PNG social preview in the published site root.
-- Subtle hero entrance, hover and scroll-reveal animations, respecting reduced-motion settings.
+Changes in this package:
+- Added the purple SD branded 1200x630 social preview PNG.
+- Updated Open Graph and X/Twitter sharing metadata to point to that PNG.
+- Added Apple, browser and Android icons plus site.webmanifest.
+- Added JSON-LD structured data, locale and theme color.
+- Fixed project-preview JavaScript so the three project cards use the right file names:
+  your-image1.png, your-image2.jpg, your-image3.png.
+- Added the Studio North portfolio image as your-image2.jpg.
+- Converted the uploaded third project image into a real PNG named your-image3.png.
+- Improved image load/error handling in the project modal.
 
-IMPORTANT: twitter:site was intentionally omitted because no real X username was supplied.
+IMPORTANT:
+The uploaded ZIP did not contain your-image1.png. Add that first project image beside index.html
+in the website root before expecting project 1 to load.
 
 UPLOAD:
-Upload/replace the contents of this folder in the GitHub repository root that Netlify publishes.
-Keep index.html, 01-link-preview-1200x630.png, icon files, site.webmanifest, css/ and js/
-at the same levels shown in this ZIP. Commit and wait for Netlify deployment.
+Extract this ZIP and upload/replace all contents inside the existing GitHub repository root.
+Do not upload an extra enclosing folder. Keep css/ and js/ folders beside index.html.
+Commit changes and wait for Netlify deployment.
 
-TEST:
+PREVIEW IMAGE TEST:
 https://successdigitalstudio.netlify.app/01-link-preview-1200x630.png
-The image must open directly before WhatsApp can fetch it.
 
-WHATSAPP:
-The uploaded ZIP did not contain OG image tags or the social preview image, which explains
-why the preview reverted. This package adds both. WhatsApp can still cache old previews;
-test in a fresh chat after deployment.
-
-PORTFOLIO IMAGES:
-This uploaded ZIP contains your-image3.jpg but does not include your-image1.png or
-your-image2.png, although the page references them. Add those two image files to the
-website root if you want all three project cards to load.
-
-Review the WhatsApp number and email in index.html before publishing.
+After deployment, open the preview image URL directly. Then share the homepage in a fresh
+WhatsApp chat. WhatsApp may cache old previews for a while.

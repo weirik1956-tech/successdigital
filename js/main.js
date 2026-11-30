@@ -30,9 +30,9 @@ if (menuToggle && mainNav) {
 }
 
 const projects = [
-  { title: "The Celebration Edit", category: "Brand & Design · Concept", description: "A coordinated invitation and RSVP concept for a modern event.", image: "your-image1.png", alt: "The Celebration Edit event invitation and RSVP design" },
-  { title: "Studio North", category: "Web Design · Concept", description: "A clean portfolio concept for a creative independent business.", image: "your-image2.png", alt: "Studio North fashion and creative website design" },
-  { title: "The Good Notes", category: "Digital Products · Concept", description: "A digital planning collection with daily pages, weekly layouts, notes and goal-setting templates.", image: "your-image3.jpg", alt: "The Good Notes digital planner and stationery concept" }
+  { title: "The Celebration Edit", category: "Brand & Design · Concept", description: "A coordinated invitation and RSVP concept for a modern event.", image: "./your-image1.png", alt: "The Celebration Edit event invitation and RSVP design" },
+  { title: "Studio North", category: "Web Design · Concept", description: "A clean portfolio concept for a creative independent business.", image: "./your-image2.jpg", alt: "Studio North fashion and creative website design" },
+  { title: "The Good Notes", category: "Digital Products · Concept", description: "A digital planning collection with daily pages, weekly layouts, notes and goal-setting templates.", image: "./your-image3.png", alt: "The Good Notes digital planner and stationery concept" }
 ];
 
 const modal = document.getElementById("projectModal");
@@ -43,18 +43,26 @@ const closeButton = document.getElementById("modalClose");
 document.querySelectorAll(".project-open").forEach(button => {
   button.addEventListener("click", () => {
     const project = projects[Number(button.dataset.project)];
-    if (!project || !modal) return;
+    if (!project || !modal || !modalImage) return;
+
     document.getElementById("modalTitle").textContent = project.title;
     document.getElementById("modalCategory").textContent = project.category;
     document.getElementById("modalDescription").textContent = project.description;
+
     modalImage.hidden = false;
     fallback.hidden = true;
     modalImage.alt = project.alt;
-    modalImage.src = project.image;
     modalImage.onerror = () => {
       modalImage.hidden = true;
       fallback.hidden = false;
+      fallback.textContent = `Couldn't load ${project.image}. Check that this exact filename is uploaded beside index.html.`;
     };
+    modalImage.onload = () => {
+      modalImage.hidden = false;
+      fallback.hidden = true;
+    };
+    modalImage.src = project.image;
+
     if (typeof modal.showModal === "function") modal.showModal();
     else modal.setAttribute("open", "");
   });
@@ -73,17 +81,3 @@ if (modal) {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && modal && modal.open) closeProjectModal();
 });
-
-/* Accessible scroll reveal animations */
-(() => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const targets = document.querySelectorAll(".services-header,.service-item,.about-grid > *, .concepts-header,.concept-card,.process-step,.contact-inner > *");
-  targets.forEach((el,i) => { el.classList.add("reveal-on-scroll"); el.style.transitionDelay = `${(i%3)*75}ms`; });
-  document.documentElement.classList.add("reveal-ready");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries,obs) => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); obs.unobserve(entry.target); }
-    }), {threshold:0.12});
-    targets.forEach(el => observer.observe(el));
-  } else targets.forEach(el => el.classList.add("is-visible"));
-})();
