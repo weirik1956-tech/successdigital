@@ -1,36 +1,35 @@
-SUCCESS DIGITAL STUDIO — RESPONSIVE WEBSITE
+SUCCESS DIGITAL STUDIO — ENHANCED WEBSITE PACKAGE
 
-Open index.html in a browser. Keep the css and js folders beside it.
+This version fixes the missing social-sharing metadata in the uploaded index.html.
+It adds:
+- Open Graph tags for WhatsApp, Facebook and LinkedIn.
+- X/Twitter large-image tags.
+- og:locale (en_NG), canonical URL and theme-color.
+- JSON-LD ProfessionalService structured data.
+- Apple touch icon, PNG favicon, SVG favicon and web app manifest.
+- Android 192px and 512px icons.
+- Sharp 1200x630 PNG social preview in the published site root.
+- Subtle hero entrance, hover and scroll-reveal animations, respecting reduced-motion settings.
 
-PORTFOLIO IMAGES
-Put your three project image files in this same main folder:
-- your-image1.png  (The Celebration Edit)
-- your-image2.png  (Studio North)
-- your-image3.jpg  (The Good Notes)
+IMPORTANT: twitter:site was intentionally omitted because no real X username was supplied.
 
-The project cards are clickable. Clicking one opens a larger preview dialog.
-If an image filename does not match or the image is missing, the preview will
-show a helpful message. You can change the filenames in index.html and
-js/main.js if your images use different names.
+UPLOAD:
+Upload/replace the contents of this folder in the GitHub repository root that Netlify publishes.
+Keep index.html, 01-link-preview-1200x630.png, icon files, site.webmanifest, css/ and js/
+at the same levels shown in this ZIP. Commit and wait for Netlify deployment.
 
-The Good Notes is positioned as a digital planner concept: daily and weekly
-planning pages, notes, and goal-setting templates.
+TEST:
+https://successdigitalstudio.netlify.app/01-link-preview-1200x630.png
+The image must open directly before WhatsApp can fetch it.
 
-Before publishing, review the WhatsApp number and email address in index.html.
+WHATSAPP:
+The uploaded ZIP did not contain OG image tags or the social preview image, which explains
+why the preview reverted. This package adds both. WhatsApp can still cache old previews;
+test in a fresh chat after deployment.
 
+PORTFOLIO IMAGES:
+This uploaded ZIP contains your-image3.jpg but does not include your-image1.png or
+your-image2.png, although the page references them. Add those two image files to the
+website root if you want all three project cards to load.
 
-SOCIAL SHARING PREVIEW
-A 1200 x 630 image named social-preview.png is included.
-Open Graph and Twitter card metadata have been added to index.html.
-When you deploy, make sure social-preview.png is uploaded to the website
-root so this public address works:
-https://successdigitalstudio.netlify.app/social-preview.png
-
-After deployment, link-preview services may need their cache refreshed
-before the new preview appears.
-
-IMAGE NOTE
-This uploaded ZIP contained your-image3.jpg only. The references for
-your-image1.png and your-image2.png remain in the project code, but those
-two image files were not included in the ZIP you supplied. Add them to
-this folder if you want those two portfolio previews to display.
+Review the WhatsApp number and email in index.html before publishing.
